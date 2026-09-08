@@ -99,7 +99,7 @@ export interface CustomSection {
 export type PageSize = 'A4' | 'Letter';
 export type LayoutColumns = '1' | '2';
 export type FontFamily = 'Inter' | 'Merriweather' | 'JetBrains Mono';
-export type TemplateId = 'modern' | 'classic';
+export type TemplateId = 'modern' | 'classic' | 'split-sidebar' | 'ats-enterprise'|'faang-linear' | 'tech-matrix';
 export interface ResumeSettings {
     template: TemplateId;
     pageSize: PageSize;
