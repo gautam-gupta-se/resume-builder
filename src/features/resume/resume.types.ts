@@ -99,9 +99,9 @@ export interface CustomSection {
 export type PageSize = 'A4' | 'Letter';
 export type LayoutColumns = '1' | '2';
 export type FontFamily = 'Inter' | 'Merriweather' | 'JetBrains Mono';
-
+export type TemplateId = 'modern' | 'classic';
 export interface ResumeSettings {
-    template: 'modern';
+    template: TemplateId;
     pageSize: PageSize;
     layoutColumns: LayoutColumns;
     margins: number; // in mm

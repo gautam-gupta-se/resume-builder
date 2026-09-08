@@ -1,6 +1,8 @@
 import React from 'react';
 import { useResumeStore } from '@/features/resume/resume.store';
-import { FontFamily, PageSize } from '@/features/resume/resume.types';
+import { FontFamily, PageSize, TemplateId } from '@/features/resume/resume.types';
+import { TEMPLATE_REGISTRY } from '@/templates/registry';
+import { Layout } from 'lucide-react';
 
 export const DesignPanel: React.FC = () => {
     const settings = useResumeStore((state) => state.resume.settings);
@@ -9,10 +11,44 @@ export const DesignPanel: React.FC = () => {
     return (
         <div className="p-6 space-y-6 max-w-xl mx-auto select-none">
             <div>
-                <h2 className="text-xl font-bold text-slate-800">Visual Styling & Typography</h2>
-                <p className="text-xs text-slate-500 mt-0.5">Customize global typography, page margins, and palette.</p>
+                <h2 className="text-xl font-bold text-slate-800">Appearance & Design</h2>
+                <p className="text-xs text-slate-500 mt-0.5">Customize template styles, typography, and colors.</p>
             </div>
 
+            {/* Template Selector */}
+            <div className="space-y-2">
+                <label className="block text-xs font-semibold text-slate-600">Resume Template</label>
+                <div className="grid grid-cols-2 gap-3">
+                    {(Object.keys(TEMPLATE_REGISTRY) as TemplateId[]).map((key) => {
+                        const template = TEMPLATE_REGISTRY[key];
+                        const isSelected = settings.template === key;
+                        return (
+                            <button
+                                key={key}
+                                type="button"
+                                onClick={() => updateSettings({ template: key })}
+                                className={`p-3 text-left rounded-lg border-2 transition ${
+                                    isSelected
+                                        ? 'border-blue-600 bg-blue-50/50 shadow-sm'
+                                        : 'border-slate-200 hover:border-slate-300 bg-white'
+                                }`}
+                            >
+                                <div className="flex items-center gap-2 mb-1">
+                                    <Layout className={`w-4 h-4 ${isSelected ? 'text-blue-600' : 'text-slate-400'}`} />
+                                    <span className={`text-sm font-bold ${isSelected ? 'text-blue-900' : 'text-slate-800'}`}>
+                    {template.name}
+                  </span>
+                                </div>
+                                <p className="text-[11px] text-slate-500 leading-snug">{template.thumbnail}</p>
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
+
+            <div className="h-px bg-slate-200" />
+
+            {/* Page Format & Typography */}
             <div className="space-y-4">
                 <div>
                     <label className="block text-xs font-semibold text-slate-600 mb-1">Page Format</label>
@@ -49,9 +85,7 @@ export const DesignPanel: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-xs font-semibold text-slate-600 mb-1">
-                            Accent Color
-                        </label>
+                        <label className="block text-xs font-semibold text-slate-600 mb-1">Accent Color</label>
                         <div className="flex items-center gap-2">
                             <input
                                 type="color"
@@ -64,9 +98,7 @@ export const DesignPanel: React.FC = () => {
                     </div>
 
                     <div>
-                        <label className="block text-xs font-semibold text-slate-600 mb-1">
-                            Text Color
-                        </label>
+                        <label className="block text-xs font-semibold text-slate-600 mb-1">Text Color</label>
                         <div className="flex items-center gap-2">
                             <input
                                 type="color"
